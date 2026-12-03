@@ -1,11 +1,12 @@
 mod day01;
+mod day02;
 
 use std::hint::black_box;
 use std::io::{self, Write};
 use std::time::Instant;
 
 const WARMUP: u32 = 10;
-const ITERATIONS: u32 = 10000;
+const ITERATIONS: u32 = 100_000;
 
 fn prompt(label: &str) -> String {
     print!("{label}");
@@ -20,6 +21,7 @@ pub type Solver = fn(&str) -> String;
 fn solver(day: u8, variant: &str) -> Option<Solver> {
     match day {
         1 => day01::solver(variant),
+        2 => day02::solver(variant),
         _ => None,
     }
 }
